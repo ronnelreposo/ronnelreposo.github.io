@@ -1,13 +1,184 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>PersonalWebApp</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronnel Reposo · Senior Full-Stack Engineer · Technical Lead</title>
+<meta name="description" content="The web app is the surface. I work on the system underneath: domain logic, state, performance, releases and the client relationship around them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
 </head>
 <body>
-  <app-root></app-root>
-<script src="runtime-es2015.js" type="module"></script><script src="runtime-es5.js" nomodule defer></script><script src="polyfills-es5.js" nomodule defer></script><script src="polyfills-es2015.js" type="module"></script><script src="styles-es2015.js" type="module"></script><script src="styles-es5.js" nomodule defer></script><script src="vendor-es2015.js" type="module"></script><script src="vendor-es5.js" nomodule defer></script><script src="main-es2015.js" type="module"></script><script src="main-es5.js" nomodule defer></script></body>
+
+<header class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Senior Full-Stack Engineer · Technical Lead</p>
+    <h1>Ronnel Reposo</h1>
+    <p class="lede">The web app is the surface. I work on the system underneath, end to end: domain logic, state, performance, releases and the client relationship around them.</p>
+    <dl class="facts">
+      <div><dt>8 years</dt><dd>building platforms for Swiss clients</dd></div>
+      <div><dt>23</dt><dd>tagged releases in the last 14 months</dd></div>
+      <div><dt>Since 2022</dt><dd>leading teams, releases and operations</dd></div>
+    </dl>
+    <nav class="cta">
+      <a href="#work">How I work</a>
+      <a href="#geometry">Geometry</a>
+      <a href="#state">State</a>
+      <a href="#perf">Performance</a>
+      <a href="#agents">Agents</a>
+      <a href="#record">Track record</a>
+    </nav>
+  </div>
+  <div class="hero-stage">
+    <div id="roles" class="stage" aria-label="Four overlapping spheres, front end, back end, technical lead and operations, meeting in an end-to-end core"></div>
+    <ul class="legend" id="roles-legend">
+      <li><span class="dot" style="--c:#5ab0ff"></span><b>Front end</b><span>State machinery, geometry, Angular</span></li>
+      <li><span class="dot" style="--c:#6fe0a0"></span><b>Back end</b><span>APIs, cloud, data pipelines</span></li>
+      <li><span class="dot" style="--c:#f5b35c"></span><b>Technical lead</b><span>Architecture, code review, hiring, mentoring</span></li>
+      <li><span class="dot" style="--c:#e879c6"></span><b>Operations</b><span>Client interaction, planning, releases, reporting, incidents</span></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section id="work" class="band alt">
+  <div class="section-head">
+    <p class="eyebrow">01 · How I work</p>
+    <h2>Agile in practice, not in ceremony</h2>
+    <p>Client conversations, requirements, design, research, architecture, planning and prototypes run in parallel, not as hand-offs. Each conversation sharpens the next prototype, each prototype sharpens the next question, and small core releases ship while the application grows. Process should serve the work, so I keep it light and go straight at the problem.</p>
+  </div>
+  <div class="peek">
+    <div id="work-stage" class="stage tall"></div>
+    <div class="peek-caption">
+      <p class="readout" id="work-readout"></p>
+    </div>
+  </div>
+</section>
+
+<section id="geometry" class="band">
+  <div class="section-head">
+    <p class="eyebrow">02 · Inspection geometry</p>
+    <h2>Rays, surfaces and panoramas</h2>
+    <p>Most of my recent work is a wind-turbine blade inspection platform. Every interaction there is geometry: a click is a ray, and a marked area is a region on a curved surface. These models show how I reason about it.</p>
+  </div>
+  <div class="peek">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-mode="outside">Blade outside</button>
+      <button role="tab" aria-selected="false" data-mode="inside">Blade inside</button>
+      <button role="tab" aria-selected="false" data-mode="sphere">360° panorama</button>
+    </div>
+    <div id="peek-stage" class="stage tall"></div>
+    <div class="peek-caption">
+      <p data-caption="outside">The camera travels the length of the blade. Each image pixel defines a ray from it, and intersecting those rays with the surface maps a box drawn on the image to its true position on the blade, so a rotated box becomes a curved outline.</p>
+      <p data-caption="inside" hidden>Inside the blade, the camera travels from root to tip. Each image is a cross-section at a known distance from the root, and rays from the camera trace where each pixel meets the inner surface.</p>
+      <p data-caption="sphere" hidden>A panorama is a sphere viewed from its centre. Longitude and latitude map every point between the sphere and the stored flat image, so one marked region keeps two consistent shapes.</p>
+      <p class="readout" id="peek-readout"></p>
+    </div>
+  </div>
+</section>
+
+<section id="state" class="band alt">
+  <div class="section-head">
+    <p class="eyebrow">03 · State architecture</p>
+    <h2>From nested objects to an entity-component system</h2>
+    <p>Deeply nested state makes every edit copy the whole path above it, and every reader walk the tree. Flattening it into entities and components turns an edit into one write and lets each system iterate a single table. The design borrows from game engines.</p>
+  </div>
+  <div class="split">
+    <div class="code-panel">
+      <div class="code-bar"><span></span><span></span><span></span><em>scene-state.ts</em></div>
+      <pre class="code tall" id="ecs-code" aria-live="off"></pre>
+      <div class="stats">
+        <div><span class="label">Model</span><span id="ecs-model" class="big">Nested</span></div>
+        <div><span class="label">Objects touched per edit</span><span id="ecs-ops" class="big">0</span></div>
+      </div>
+      <p class="scale">Nested cost grows with depth × siblings. The table write stays constant.</p>
+    </div>
+    <div id="ecs-stage" class="stage tall"></div>
+  </div>
+</section>
+
+<section id="perf" class="band">
+  <div class="section-head">
+    <p class="eyebrow">04 · Performance</p>
+    <h2>Replacing an O(n²) scan with an O(n) index</h2>
+    <p>Slow screens usually hide a loop inside a loop. Build an index once, then look up. Measured results: one method from <strong>25,000+ calls to about 760</strong> on page load, and a drag interaction from <strong>9,009 calls to zero</strong>.</p>
+  </div>
+  <div class="split">
+    <div class="code-panel">
+      <div class="code-bar"><span></span><span></span><span></span><em>match-customers.ts</em></div>
+      <pre class="code" id="perf-code" aria-live="off"></pre>
+      <div class="stats">
+        <div><span class="label">Complexity</span><span id="perf-big" class="big">O(n²)</span></div>
+        <div><span class="label">Operations, n = 16</span><span id="perf-ops" class="big">0</span></div>
+      </div>
+      <p class="scale">At n = 1,000: <b>1,000,000</b> comparisons against <b>2,000</b> operations.</p>
+    </div>
+    <div id="perf-stage" class="stage tall"></div>
+  </div>
+</section>
+
+<section id="agents" class="band alt">
+  <div class="section-head">
+    <p class="eyebrow">05 · Agentic engineering</p>
+    <h2>Delegating to agents, verifying with properties</h2>
+    <p>Software is now built with agents, and I work with them the way a lead works with a team. A lead agent breaks the problem down and delegates to sub-agents in a tree, the recursive language model pattern, so each one works in a small, focused context. Nothing merges on trust: property-based tests check invariants across a thousand generated inputs, and any failure shrinks to its smallest counterexample.</p>
+  </div>
+  <div class="split">
+    <div class="code-panel">
+      <div class="code-bar"><span></span><span></span><span></span><em>workflow.log</em></div>
+      <pre class="code tall" id="agents-log" aria-live="off"></pre>
+      <div class="stats">
+        <div><span class="label">Agents in the tree</span><span id="agents-count" class="big">0</span></div>
+        <div><span class="label">Property runs</span><span id="agents-runs" class="big">0</span></div>
+      </div>
+      <p class="scale">Invariant under test: <b>decode(encode(x)) = x</b> for every generated x.</p>
+    </div>
+    <div id="agents-stage" class="stage tall"></div>
+  </div>
+</section>
+
+<section id="record" class="band">
+  <div class="section-head">
+    <p class="eyebrow">06 · Track record</p>
+    <h2>Eight years, end to end</h2>
+    <p>Status reporting, releases, escalations and handovers are part of the job I value most. I led teams and workstreams from late 2022, before the Senior Software Engineer / Lead Developer title in October 2025.</p>
+  </div>
+  <ol class="timeline">
+    <li><time>2018</time><div><b>Joined Pulsar Software Development.</b> Front end of a Swiss payroll platform.</div></li>
+    <li><time>2020</time><div><b>Go-live of a browser-based blade-inspection editor</b> in EU and US production; first release candidates run.</div></li>
+    <li><time>2021</time><div><b>.NET Azure Batch library</b> for an AI image-processing pipeline; first non-blocking autosave design.</div></li>
+    <li><time>2022</time><div><b>Began leading:</b> developer coordination across client projects and an operational-improvements role.</div></li>
+    <li><time>2023</time><div><b>Mentored new hires</b>, led a security-incident analysis, and was technical contact for a web-to-print platform.</div></li>
+    <li><time>2024</time><div><b>Recovered a stalled team</b>, shipping v0.0.5 to v0.1.0 in about three weeks; founding member of the hiring panel.</div></li>
+    <li><time>2025</time><div><b>Senior Software Engineer / Lead Developer.</b> Repair-campaign module and WebAssembly measurement integration.</div></li>
+    <li><time>2026</time><div><b>Escalation turnaround</b>, Angular 13 to 21 in production, rotation in a legacy plugin, the 360° mode, and a second client platform taken over.</div></li>
+  </ol>
+</section>
+
+<section id="talk" class="band alt closing">
+  <div class="section-head">
+    <p class="eyebrow">Let's talk</p>
+    <h2>This is only the surface</h2>
+    <p>Each section above is a glimpse of work with a lot more underneath. I would love to go deeper in a sit-down conversation: your engineers, a whiteboard and a real problem from your domain.</p>
+    <nav class="cta"><a href="https://linkedin.com/in/ronnel-reposo">Message me on LinkedIn</a></nav>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><a href="https://linkedin.com/in/ronnel-reposo">LinkedIn</a><span>·</span><a href="https://github.com/ronnelreposo">GitHub</a></p>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
 </html>
